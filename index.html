@@ -85,7 +85,7 @@ header {
     radial-gradient(circle at 88% 8%, rgba(232,168,200,.26), transparent 30%),
     linear-gradient(135deg, var(--purple-deep) 0%, var(--purple) 48%, var(--purple-mid) 100%);
   color:#fff;
-  padding:2rem 2rem 5.75rem;
+  padding:1.25rem 2rem 3.75rem;
   position:relative;
   overflow:hidden;
   box-shadow:var(--glow);
@@ -172,23 +172,8 @@ header::after {
   font-weight:600;
   margin-top:.22rem;
 }
-.hero-badge {
-  display:inline-flex;
-  align-items:center;
-  gap:.35rem;
-  margin-top:.65rem;
-  padding:.35rem .7rem;
-  border-radius:999px;
-  color:#fff;
-  background:rgba(255,255,255,.14);
-  border:1px solid rgba(255,255,255,.22);
-  font-size:.76rem;
-  font-weight:800;
-  letter-spacing:.02em;
-  backdrop-filter:blur(10px);
-}
 @media(max-width:560px){
-  header { padding:1.5rem 1.1rem 5.1rem; }
+  header { padding:1rem 1.1rem 3.5rem; }
   .header-inner { align-items:flex-start; }
   .logo-area { width:64px; height:64px; border-radius:19px; }
   .header-text { min-width:0; flex:1; }
@@ -204,14 +189,6 @@ main {
   position:relative;
   z-index:1;
 }
-.grid-2 {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:1.25rem;
-  align-items:start;
-}
-@media(max-width:768px){ .grid-2{ grid-template-columns:1fr; } }
-
 /* ============================================================
    TARJETA BASE
    ============================================================ */
@@ -265,45 +242,9 @@ main {
 }
 
 /* ============================================================
-   EJERCICIOS
-   ============================================================ */
-.ex-card { margin-bottom:1.2rem; animation-delay:.07s; }
-.exercises-grid {
-  display:grid; grid-template-columns:repeat(4,1fr); gap:.8rem;
-}
-@media(max-width:900px){ .exercises-grid{ grid-template-columns:repeat(4,1fr); } }
-@media(max-width:640px){ .exercises-grid{ grid-template-columns:repeat(2,1fr); gap:.6rem; } }
-
-.exercise-card {
-  background:linear-gradient(180deg, #fff 0%, #fbf8ff 100%);
-  border:2px solid var(--border);
-  border-radius:var(--r); padding:.75rem .6rem;
-  cursor:pointer; text-align:center;
-  display:flex; flex-direction:column; align-items:center; gap:.3rem;
-  transition:all .2s ease;
-  min-height:128px;
-}
-.exercise-card:hover { border-color:var(--purple-mid); box-shadow:var(--shadow-md); transform:translateY(-2px); }
-.exercise-card.active {
-  border-color:var(--purple);
-  background:linear-gradient(150deg, var(--lila-soft) 0%, var(--white) 100%);
-  box-shadow:0 0 0 3px rgba(124,79,163,.15), var(--shadow-md);
-}
-.exercise-card svg { display:block; width:100%; max-width:80px; height:34px; }
-.ex-name { font-weight:800; font-size:.75rem; color:var(--text); line-height:1.2; }
-.ex-desc { font-size:.68rem; color:var(--text-light); line-height:1.3; }
-.ex-level {
-  display:inline-block; background:var(--lila-soft);
-  color:var(--purple); font-size:.63rem; font-weight:700;
-  padding:.12rem .4rem; border-radius:20px;
-  text-transform:uppercase; letter-spacing:.04em;
-}
-.exercise-card.active .ex-level { background:var(--purple); color:#fff; }
-
-/* ============================================================
    CONTROLES
    ============================================================ */
-.controls-card { animation-delay:.14s; }
+.controls-card { margin:1rem 0; animation-delay:.14s; }
 .ctrls-grid { display:grid; grid-template-columns:1fr 1fr; gap:.75rem; margin-bottom:.875rem; }
 @media(max-width:460px){ .ctrls-grid{ grid-template-columns:1fr; } }
 .ctrl-group label {
@@ -362,6 +303,11 @@ input[type="range"] { flex:1; accent-color:var(--purple); cursor:pointer; }
    VISUALIZADOR
    ============================================================ */
 .viz-card { animation-delay:.14s; display:flex; flex-direction:column; }
+.practice-choice { max-width:26rem; }
+.exercise-hint { margin:.5rem 0 0; color:var(--text-mid); font-size:.88rem; }
+.practice-actions { margin-bottom:.75rem; }
+.controls-card summary { color:var(--purple-deep); font-weight:700; cursor:pointer; }
+.controls-card[open] summary { margin-bottom:1rem; }
 .viz-wrap {
   background:linear-gradient(180deg, var(--lila-soft), #ede2f8);
   border-radius:var(--r-sm); border:1.5px solid var(--border);
@@ -512,7 +458,6 @@ footer a { color:var(--purple); text-decoration:none; }
     <div class="header-text">
       <h1>MusiGliss</h1>
       <p>Entrenador visual de glissandos vocales · Musicala</p>
-      <div class="hero-badge">🎙️ Práctica vocal guiada · visual · progresiva</div>
     </div>
   </div>
   <svg class="header-wave" viewBox="0 0 1440 70" preserveAspectRatio="none" fill="var(--bg)">
@@ -522,6 +467,95 @@ footer a { color:var(--purple); text-decoration:none; }
 
 <!-- ===== MAIN ===== -->
 <main>
+
+  <section class="card viz-card" id="practice" aria-labelledby="practiceTitle">
+    <div class="card-title"><span aria-hidden="true">〰️</span><h2 id="practiceTitle">Practica el glissando</h2></div>
+    <div class="ctrl-group practice-choice">
+      <label for="exerciseSelect">Ejercicio</label>
+      <select id="exerciseSelect" aria-describedby="exerciseHint"></select>
+    </div>
+    <p class="exercise-hint"><span id="exerciseHint"></span> · Sílaba <strong id="sylName">uuu</strong></p>
+    <div class="btn-row practice-actions">
+      <button class="btn btn-primary" id="btnPlay">▶ Reproducir guía</button>
+      <button class="btn btn-secondary" id="btnMic">🎤 Practicar con micrófono</button>
+      <button class="btn btn-ghost" id="btnNext">Siguiente →</button>
+      <button class="btn btn-stop" id="btnStop" disabled>⏹ Detener</button>
+    </div>
+    <div class="viz-wrap">
+      <canvas id="glissCanvas"></canvas>
+      <div class="viz-legend">
+        <div class="legend-item"><div class="legend-line lg-guide"></div><span>Curva guía</span></div>
+        <div class="legend-item"><div class="legend-line lg-voice"></div><span>Tu voz</span></div>
+      </div>
+    </div>
+    <div class="status-bar">
+      <div class="status-dot" id="statusDot"></div>
+      <span id="statusText" role="status">Pulsa Reproducir guía para empezar.</span>
+    </div>
+  </section>
+
+  <!-- 4. RETROALIMENTACIÓN -->
+  <div id="feedbackSection" class="hidden">
+    <div class="card feedback-card" id="fbCard">
+      <h3 id="fbTitle">Retroalimentación</h3>
+      <ul class="feedback-list" id="fbList"></ul>
+    </div>
+  </div>
+
+  <details class="card controls-card">
+    <summary>Ajustes de práctica</summary>
+    <div class="ctrls-grid">
+      <div class="ctrl-group">
+        <label for="rangeSelect">🎚️ Rango vocal</label>
+        <select id="rangeSelect">
+          <option value="grave">Grave (A2–A3)</option>
+          <option value="medio" selected>Medio (F3–F4)</option>
+          <option value="agudo">Agudo (C4–C5)</option>
+        </select>
+      </div>
+      <div class="ctrl-group">
+        <label for="durationSelect">⏱️ Duración</label>
+        <select id="durationSelect">
+          <option value="2">2 segundos</option>
+          <option value="4" selected>4 segundos</option>
+          <option value="6">6 segundos</option>
+          <option value="8">8 segundos</option>
+        </select>
+      </div>
+      <div class="ctrl-group">
+        <label for="diffSelect">⭐ Dificultad</label>
+        <select id="diffSelect">
+          <option value="inicial" selected>Inicial</option>
+          <option value="intermedio">Intermedio</option>
+          <option value="avanzado">Avanzado</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="syllables-wrap">
+      <label style="font-size:.78rem;font-weight:700;color:var(--text-mid);letter-spacing:.02em">🗣️ Sílaba sugerida</label>
+      <div class="syllables-row" id="sylGrid">
+        <button class="syl-btn active" data-syl="uuu">uuu</button>
+        <button class="syl-btn" data-syl="mmm">mmm</button>
+        <button class="syl-btn" data-syl="ng">ng</button>
+        <button class="syl-btn" data-syl="aaa">aaa</button>
+        <button class="syl-btn" data-syl="ooo">ooo</button>
+      </div>
+    </div>
+
+    <div class="vol-wrap">
+      <label style="font-size:.78rem;font-weight:700;color:var(--text-mid)">🔊 Volumen guía: <span id="volLabel">60%</span></label>
+      <div class="vol-row">
+        <span>🔇</span>
+        <input type="range" id="volSlider" min="0" max="100" value="60">
+        <span>🔊</span>
+      </div>
+    </div>
+
+    <div class="syl-tip-box">
+      <span id="sylTip">Ideal para calentamiento suave. Mantén resonancia en los labios.</span>
+    </div>
+  </details>
 
   <!-- 1. EXPLICACIÓN -->
   <div class="card expl-card">
@@ -562,105 +596,6 @@ footer a { color:var(--purple); text-decoration:none; }
       <div class="warning-box">
         ⚠️ <span><strong>Importante:</strong> si sientes dolor, tensión en la garganta o molestia, detente y descansa. Este ejercicio debe sentirse liviano y relajado.</span>
       </div>
-    </div>
-  </div>
-
-  <!-- 2. SELECTOR DE EJERCICIOS -->
-  <div class="card ex-card">
-    <div class="card-title"><span>🎼</span><h2>Elige tu ejercicio</h2></div>
-    <div class="exercises-grid" id="exercisesGrid"></div>
-  </div>
-
-  <!-- 3. CONTROLES + VISUALIZADOR -->
-  <div class="grid-2">
-
-    <!-- CONTROLES -->
-    <div class="card controls-card">
-      <div class="card-title"><span>🎛️</span><h2>Controles</h2></div>
-
-      <div class="ctrls-grid">
-        <div class="ctrl-group">
-          <label for="rangeSelect">🎚️ Rango vocal</label>
-          <select id="rangeSelect">
-            <option value="grave">Grave (A2–A3)</option>
-            <option value="medio" selected>Medio (F3–F4)</option>
-            <option value="agudo">Agudo (C4–C5)</option>
-          </select>
-        </div>
-        <div class="ctrl-group">
-          <label for="durationSelect">⏱️ Duración</label>
-          <select id="durationSelect">
-            <option value="2">2 segundos</option>
-            <option value="4" selected>4 segundos</option>
-            <option value="6">6 segundos</option>
-            <option value="8">8 segundos</option>
-          </select>
-        </div>
-        <div class="ctrl-group">
-          <label for="diffSelect">⭐ Dificultad</label>
-          <select id="diffSelect">
-            <option value="inicial" selected>Inicial</option>
-            <option value="intermedio">Intermedio</option>
-            <option value="avanzado">Avanzado</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="syllables-wrap">
-        <label style="font-size:.78rem;font-weight:700;color:var(--text-mid);letter-spacing:.02em">🗣️ Sílaba sugerida</label>
-        <div class="syllables-row" id="sylGrid">
-          <button class="syl-btn active" data-syl="uuu">uuu</button>
-          <button class="syl-btn" data-syl="mmm">mmm</button>
-          <button class="syl-btn" data-syl="ng">ng</button>
-          <button class="syl-btn" data-syl="aaa">aaa</button>
-          <button class="syl-btn" data-syl="ooo">ooo</button>
-        </div>
-      </div>
-
-      <div class="vol-wrap">
-        <label style="font-size:.78rem;font-weight:700;color:var(--text-mid)">🔊 Volumen guía: <span id="volLabel">60%</span></label>
-        <div class="vol-row">
-          <span>🔇</span>
-          <input type="range" id="volSlider" min="0" max="100" value="60">
-          <span>🔊</span>
-        </div>
-      </div>
-
-      <div class="btn-row">
-        <button class="btn btn-primary"   id="btnPlay">▶ Escuchar guía</button>
-        <button class="btn btn-secondary" id="btnMic">🎤 Con micrófono</button>
-        <button class="btn btn-stop"      id="btnStop" disabled>⏹ Detener</button>
-        <button class="btn btn-ghost"     id="btnRandom">🎲 Reto</button>
-      </div>
-
-      <div class="syl-tip-box">
-        <strong>Sílaba:</strong> <span id="sylName">uuu</span> —
-        <span id="sylTip">Ideal para calentamiento suave. Mantén resonancia en los labios.</span>
-      </div>
-    </div>
-
-    <!-- VISUALIZADOR -->
-    <div class="card viz-card">
-      <div class="card-title"><span>〰️</span><h2>Visualizador</h2></div>
-      <div class="viz-wrap">
-        <canvas id="glissCanvas"></canvas>
-        <div class="viz-legend">
-          <div class="legend-item"><div class="legend-line lg-guide"></div><span>Curva guía</span></div>
-          <div class="legend-item"><div class="legend-line lg-voice"></div><span>Tu voz</span></div>
-        </div>
-      </div>
-      <div class="status-bar">
-        <div class="status-dot" id="statusDot"></div>
-        <span id="statusText">Selecciona un ejercicio y pulsa ▶ para empezar</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- 4. RETROALIMENTACIÓN -->
-  <div id="feedbackSection" class="hidden">
-    <div class="card feedback-card" id="fbCard">
-      <h3 id="fbTitle">Retroalimentación</h3>
-      <ul class="feedback-list" id="fbList"></ul>
     </div>
   </div>
 
@@ -1167,22 +1102,9 @@ function renderAchievements() {
    ■ MÓDULO: UI
    ============================================================ */
 function renderExercises() {
-  const grid = document.getElementById('exercisesGrid');
-  grid.innerHTML = '';
+  const select = document.getElementById('exerciseSelect');
   for (const ex of EXERCISES) {
-    const el = document.createElement('div');
-    el.className = 'exercise-card' + (ex === S.exercise ? ' active' : '');
-    el.dataset.id = ex.id;
-    el.innerHTML = `
-      <svg viewBox="0 0 80 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <path d="${ex.path}" stroke="#7C4FA3" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-      <div class="ex-name">${ex.emoji} ${ex.name}</div>
-      <div class="ex-desc">${ex.desc}</div>
-      <span class="ex-level">${ex.level}</span>
-    `;
-    el.addEventListener('click', () => selectExercise(ex));
-    grid.appendChild(el);
+    select.add(new Option(`${ex.emoji} ${ex.name}`, ex.id));
   }
 }
 
@@ -1196,12 +1118,11 @@ function selectExercise(ex) {
   }
   S.exercise = ex;
 
-  document.querySelectorAll('.exercise-card').forEach(c =>
-    c.classList.toggle('active', c.dataset.id === ex.id)
-  );
+  document.getElementById('exerciseSelect').value = ex.id;
+  document.getElementById('exerciseHint').textContent = resolveExercise(ex).desc;
   resizeCanvas();
   drawCanvas(ex, 0, null);
-  setStatus('idle', `Ejercicio: ${ex.name}${ex.id==='reto'?' (reto aleatorio)':''}. Pulsa ▶ para escuchar.`);
+  setStatus('idle', `Ejercicio: ${ex.name}${ex.id==='reto'?' (reto aleatorio)':''}. Pulsa Reproducir guía para empezar.`);
 }
 
 function showToast(msg) {
@@ -1220,8 +1141,12 @@ function setStatus(type, text) {
 function setBtns(mode) {
   document.getElementById('btnPlay').disabled   = mode !== 'IDLE';
   document.getElementById('btnMic').disabled    = mode !== 'IDLE';
-  document.getElementById('btnStop').disabled   = mode === 'IDLE' || mode === 'DONE';
-  document.getElementById('btnRandom').disabled = mode !== 'IDLE';
+  document.getElementById('btnStop').disabled   = mode === 'IDLE' || mode === 'DONE' || mode === 'MIC_PENDING';
+  document.getElementById('exerciseSelect').disabled = mode !== 'IDLE';
+  document.getElementById('btnNext').disabled = mode !== 'IDLE';
+  document.getElementById('btnTeacherRnd').disabled = mode !== 'IDLE';
+  document.getElementById('rangeSelect').disabled = mode !== 'IDLE';
+  document.getElementById('durationSelect').disabled = mode !== 'IDLE';
 }
 
 function showFeedback({ cardClass, items }) {
@@ -1328,7 +1253,7 @@ function finishListen(ex) {
    ============================================================ */
 
 // Botón: Escuchar guía
-document.getElementById('btnPlay').addEventListener('click', () => {
+function playSelectedExercise() {
   if (S.mode !== 'IDLE') return;
   const ex = S.exercise;
   document.getElementById('feedbackSection').classList.add('hidden');
@@ -1340,6 +1265,20 @@ document.getElementById('btnPlay').addEventListener('click', () => {
     setStatus('idle', 'Guía terminada. Pulsa 🎤 para practicar con micrófono.');
   });
   playGuide(ex, null);
+}
+
+document.getElementById('btnPlay').addEventListener('click', playSelectedExercise);
+
+document.getElementById('exerciseSelect').addEventListener('change', event => {
+  selectExercise(EXERCISES.find(ex => ex.id === event.target.value));
+  playSelectedExercise();
+});
+
+const practiceSequence = EXERCISES.filter(ex => ex.id !== 'reto' && ex.id !== 'libre');
+document.getElementById('btnNext').addEventListener('click', () => {
+  const nextIndex = (practiceSequence.indexOf(S.exercise) + 1) % practiceSequence.length;
+  selectExercise(practiceSequence[nextIndex]);
+  playSelectedExercise();
 });
 
 // Botón: Practicar con micrófono
@@ -1348,10 +1287,12 @@ document.getElementById('btnMic').addEventListener('click', async () => {
   const ex = S.exercise;
   document.getElementById('feedbackSection').classList.add('hidden');
   setStatus('idle', '⏳ Solicitando micrófono…');
-  setBtns('LISTENING');
+  S.mode = 'MIC_PENDING';
+  setBtns('MIC_PENDING');
 
   const ok = await startMic();
   if (!ok) {
+    stopMic();
     setStatus('idle', '❌ Micrófono no disponible. Revisa los permisos del navegador.');
     showToast('⚠️ No se pudo acceder al micrófono.');
     S.mode = 'IDLE'; setBtns('IDLE');
@@ -1367,16 +1308,8 @@ document.getElementById('btnMic').addEventListener('click', async () => {
 document.getElementById('btnStop').addEventListener('click', () => {
   cancelAnim(); stopAudio(); stopMic();
   S.mode = 'IDLE'; setBtns('IDLE');
-  setStatus('idle', 'Detenido. Selecciona un ejercicio y vuelve a intentarlo.');
+  setStatus('idle', 'Guía detenida. Puedes reproducirla de nuevo o pasar al siguiente ejercicio.');
   resizeCanvas(); drawCanvas(S.exercise, 0, null);
-});
-
-// Botón: Reto aleatorio
-document.getElementById('btnRandom').addEventListener('click', () => {
-  const pool = EXERCISES.filter(e=>e.id!=='reto');
-  const rnd  = pool[Math.floor(Math.random()*pool.length)];
-  selectExercise(rnd);
-  showToast(`🎲 Ejercicio aleatorio: ${rnd.emoji} ${rnd.name}`);
 });
 
 // Rango vocal
@@ -1430,6 +1363,8 @@ document.getElementById('btnTeacherRnd').addEventListener('click', () => {
   const pool = EXERCISES.filter(e=>e.id!=='reto'&&e.id!=='libre');
   const rnd  = pool[Math.floor(Math.random()*pool.length)];
   selectExercise(rnd);
+  document.getElementById('practice').scrollIntoView({ behavior:'instant' });
+  playSelectedExercise();
   showToast(`👩‍🏫 Ejercicio para clase: ${rnd.emoji} ${rnd.name}`);
 });
 
@@ -1458,8 +1393,7 @@ window.addEventListener('resize', () => {
 function init() {
   renderExercises();
   renderAchievements();
-  resizeCanvas();
-  drawCanvas(S.exercise, 0, null);
+  selectExercise(S.exercise);
   setBtns('IDLE');
 
   // Mostrar logo.png si está junto al index.html. Si no existe, usamos un ícono musical.
